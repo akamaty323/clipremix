@@ -1,0 +1,166 @@
+# ============================================================
+# Supabase CLI 設定ファイル
+# ClipRemix プロジェクト
+# ドキュメント: https://supabase.com/docs/guides/cli/config
+# ============================================================
+
+[project]
+# Supabase プロジェクト ID（本番接続時に使用）
+# 取得先: https://supabase.com/dashboard/project/<project-id>/settings/general
+# id = "your-project-id"
+
+# ============================================================
+# API 設定
+# ============================================================
+
+[api]
+enabled = true
+# API サーバーのポート（デフォルト: 54321）
+port = 54321
+# スキーマの公開設定
+schemas = ["public", "graphql_public"]
+# 追加スキーマ（読み取り専用）
+extra_search_path = ["public", "extensions"]
+# リクエスト上限
+max_rows = 1000
+
+# ============================================================
+# データベース設定
+# ============================================================
+
+[db]
+# PostgreSQL ポート（デフォルト: 54322）
+port = 54322
+# shadow DB ポート（マイグレーション diff 用）
+shadow_port = 54320
+# DB バージョン
+major_version = 17
+
+[db.pooler]
+enabled = false
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+# ============================================================
+# リアルタイム設定
+# ============================================================
+
+[realtime]
+enabled = true
+# ip_version = "IPv6"
+# max_header_length = 4096
+
+# ============================================================
+# Studio（管理 UI）設定
+# ============================================================
+
+[studio]
+enabled = true
+# Studio ポート（デフォルト: 54323）
+port = 54323
+api_url = "http://127.0.0.1"
+openai_api_key = "env(OPENAI_API_KEY)"
+
+# ============================================================
+# Inbucket（メールテスト）
+# ============================================================
+
+[inbucket]
+enabled = true
+# メール受信ポート（デフォルト: 54324）
+port = 54324
+smtp_port = 54325
+pop3_port = 54326
+
+# ============================================================
+# ストレージ設定
+# ============================================================
+
+[storage]
+enabled = true
+# ファイルサイズ上限（動画ファイルを考慮して 500MB）
+file_size_limit = "500MiB"
+
+[storage.image_transformation]
+enabled = true
+
+# ============================================================
+# 認証設定
+# ============================================================
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+
+# 追加のリダイレクト URL（開発用）
+additional_redirect_urls = [
+  "http://localhost:3000/**",
+  "http://127.0.0.1:3000/**"
+]
+
+# JWT 有効期限（秒）
+jwt_expiry = 3600
+
+# セッション管理
+[auth.sessions]
+timebox = 0
+inactivity_timeout = 0
+
+# ============================================================
+# メール認証
+# ============================================================
+
+[auth.email]
+# メール確認を必須にする（開発環境では false 推奨）
+double_confirm_changes = true
+enable_signup = true
+enable_confirmations = false
+
+# メールテンプレート（本番環境でカスタマイズ）
+# [auth.email.template.invite]
+# subject = "ClipRemix にご招待します"
+# content_path = "./supabase/templates/invite.html"
+
+# ============================================================
+# SMS 認証（無効）
+# ============================================================
+
+[auth.sms]
+# SMS認証は使用しない
+
+# ============================================================
+# OAuth プロバイダー
+# ============================================================
+
+[auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+redirect_uri = ""
+url = ""
+
+[auth.external.github]
+enabled = false
+client_id = "env(GITHUB_CLIENT_ID)"
+secret = "env(GITHUB_CLIENT_SECRET)"
+
+# ============================================================
+# Edge Functions
+# ============================================================
+
+[edge_runtime]
+enabled = true
+policy = "oneshot"
+inspector_port = 8083
+
+# ============================================================
+# Analytics（ローカルでは無効）
+# ============================================================
+
+[analytics]
+enabled = false
+port = 54327
+vector_port = 54328
+backend = "postgres"
